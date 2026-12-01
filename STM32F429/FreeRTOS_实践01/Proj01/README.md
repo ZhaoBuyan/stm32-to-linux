@@ -121,14 +121,15 @@ main()
 
 ## 六、4 个修改实验
 
-改 `Core/Src/freertos.c` 里对应的行，然后重新编译下载观察。
+**已做成一个开关**：改 `Core/Src/freertos.c` 第 40 行附近的 `#define EXPERIMENT 0`，
+换成 1/2/3/4 即可，不用自己找代码行。5 个状态都验证过编译 0 Error 0 Warning。
 
 | # | 改什么 | 该看什么 |
 |---|---|---|
-| 01 | `StartLedTask` 里 `osDelay(500)` → `osDelay(2000)` | 串口输出是否受影响 |
-| 02 | `LED_Task_attributes.priority` 和 `UART_Task_attributes.priority` 互换 | 两个任务是否都还正常 |
-| 03 | `StartLedTask` 里 `osDelay(500)` → `HAL_Delay(500)` | 串口节奏是否变乱 |
-| 04 | LED 优先级改成 `osPriorityRealtime`，**删掉** `osDelay` | 串口是否彻底停 |
+| 01 | `EXPERIMENT` → `1`（延时 500→2000ms）| 串口输出是否受影响 |
+| 02 | `EXPERIMENT` → `2`（交换两个任务优先级）| 两个任务是否都还正常 |
+| 03 | `EXPERIMENT` → `3`（osDelay 换 HAL_Delay）| 串口节奏是否变乱 |
+| 04 | `EXPERIMENT` → `4`（高优先级 + 无延时）| 串口是否彻底停 |
 
 预期现象的详细分析见 [`../指导.md`](../指导.md) 第四节。
 **实测结果以你自己看到为准，写进 Bug 记录表。**
