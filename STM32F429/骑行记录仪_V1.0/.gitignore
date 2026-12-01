@@ -1,0 +1,22 @@
+# Keil build artifacts
+MDK-ARM/BikeComputer/
+MDK-ARM/*.uvguix.*
+MDK-ARM/*.scvd
+MDK-ARM/build.log
+MDK-ARM/Listings/
+MDK-ARM/Objects/
+
+# Host test artifacts
+Tests/build/obj/
+Tests/build/host_tests.exe
+Tests/build/out.txt
+Tests/out/*.ppm
+Tests/out/*.png
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+desktop.ini
