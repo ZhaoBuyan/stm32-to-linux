@@ -341,6 +341,11 @@ void StartTaskKey(void *argument);
  * ========================================================================== */
 void MX_FREERTOS_Init(void)
 {
+    /* ★ 必须先让内核进入 Ready 状态。CMSIS-RTOS2 的 osKernelStart() 会检查
+     *   KernelState == osKernelReady，不调这一句它直接返回 osError、
+     *   **不会启动调度器**，随后 main() 走进 Error_Handler 死循环。 */
+    (void)osKernelInitialize();
+
     /* 消息队列：深度 16，每条 8 字节（通道号 + 数值）*/
     q_msg = osMessageQueueNew(16u, sizeof(Msg_t), NULL);
 

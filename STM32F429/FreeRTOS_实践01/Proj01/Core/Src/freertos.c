@@ -91,6 +91,11 @@ void StartUartTask(void *argument);
  * ========================================================================== */
 void MX_FREERTOS_Init(void)
 {
+    /* ★ 必须先让内核进入 Ready 状态。CMSIS-RTOS2 的 osKernelStart() 会检查
+     *   KernelState == osKernelReady，不调这一句它直接返回 osError、
+     *   **不会启动调度器**，随后 main() 走进 Error_Handler 死循环。 */
+    (void)osKernelInitialize();
+
   LED_TaskHandle  = osThreadNew(StartLedTask,  NULL, &LED_Task_attributes);
   UART_TaskHandle = osThreadNew(StartUartTask, NULL, &UART_Task_attributes);
 }
