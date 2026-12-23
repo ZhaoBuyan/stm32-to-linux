@@ -97,3 +97,18 @@ void HAL_ResumeTick(void)
 }
 
 /************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/
+/**
+  * @brief  TIM6 更新中断回调 —— 让 HAL 的 uwTick 每 1ms 加一
+  *
+  * ⚠️ 这个函数不能少！
+  *   HAL 库自带的 HAL_TIM_PeriodElapsedCallback 是 __weak 的空实现。
+  *   如果不在这里覆盖它，uwTick 永远不会变，HAL_Delay() 会死等，
+  *   程序在 main() 里就卡死了（比如 Ap3216c_Init 里的 HAL_Delay(20)）。
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM6)
+  {
+    HAL_IncTick();
+  }
+}
