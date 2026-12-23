@@ -1,0 +1,5 @@
+source,board,uptime_ms,order_id,phase,load,intervals,min_us,mean_us,max_us,skipped,imu_errors,raw_lost,frame_lost,uart_errors,storage_errors,heap_low_bytes,devices,utc_s,valid,replay,lat_e7,lon_e7
+simulation,Stock,48630,3,6,idle,4859,10000,10006,40000,3,0,0,0,0,0,0,255,1767232811,1,1,312304451,1214737836
+simulation,Stock,48630,3,6,web,0,,,,,0,0,0,0,0,0,255,1767232811,1,1,312304451,1214737836
+simulation,Stock,48630,3,6,flash,0,,,,,0,0,0,0,0,0,255,1767232811,1,1,312304451,1214737836
+simulation,Stock,48630,3,6,web_and_flash,0,,,,,0,0,0,0,0,0,255,1767232811,1,1,312304451,1214737836

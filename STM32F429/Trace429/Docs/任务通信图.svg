@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="660" viewBox="0 0 1320 660" role="img" aria-labelledby="title desc">
+<title id="title">Trace429 的 FreeRTOS 任务通信图</title>
+<desc id="desc">硬件定时器通知惯性采集，判断任务将帧送往运单任务。运单经异步队列写入存储，网页和显示只读状态快照，Flash 总线用互斥量隔离。</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#375568"/></marker>
+ <marker id="return" markerWidth="10" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#087568"/></marker>
+<style>
+ text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#183b4d;font-size:23px;text-anchor:middle}
+ .name{font-weight:bold;font-size:26px}.sub{font-size:21px;fill:#36576a}.queue{font-family:Consolas,"Courier New",monospace;font-size:22px;fill:#173b50}
+ .node{fill:#f2f6f8;stroke:#7893a0;stroke-width:2}.owner{fill:#e2f5ed;stroke:#087568;stroke-width:2.5}
+ .io{fill:#fcf2e4;stroke:#b87531;stroke-width:2}.link{stroke:#375568;stroke-width:2.7;fill:none;marker-end:url(#arrow);stroke-linejoin:round}
+ .reply{stroke:#087568;stroke-width:2.7;fill:none;marker-end:url(#return);stroke-linejoin:round}.green{fill:#087568}.tiny{font-size:20px}
+</style>
+</defs>
+<rect width="1320" height="660" fill="white"/>
+<g transform="translate(12 20)">
+<rect class="io" width="187" height="104" rx="11"/><text class="name" x="93" y="42">TIM2 中断</text><text class="sub" x="93" y="77">10 ms 周期</text></g>
+<path class="link" d="M199 72H347"/><text x="273" y="55">任务通知</text>
+<g transform="translate(348 20)">
+<rect class="node" width="198" height="104" rx="11"/><text class="name" x="99" y="42">imu 采集</text><text class="sub" x="99" y="77">加速度和光照</text></g>
+<path class="link" d="M546 72H728"/><text class="queue" x="636" y="54">raw_q [24]</text>
+<g transform="translate(729 20)">
+<rect class="node" width="206" height="104" rx="11"/><text class="name" x="103" y="42">detector</text><text class="sub" x="103" y="77">判断异常起止</text></g>
+<path class="link" d="M935 72H1110"/><text class="queue" x="1022" y="54">frame_q [12]</text>
+<g transform="translate(1111 20)">
+<rect class="owner" width="197" height="104" rx="11"/><text class="name green" x="98" y="42">orders</text><text class="sub" x="98" y="77">运单唯一写入者</text></g>
+<path class="reply" d="M1140 124V174H835V125"/><text class="queue green" x="990" y="157">control_q [1]</text>
+<g transform="translate(318 215)">
+<rect class="node" width="258" height="100" rx="11"/><text class="name" x="129" y="41">gps 与 dht</text><text class="sub" x="129" y="75">定位、温度、湿度</text></g>
+<path class="link" d="M447 215V125"/><text class="tiny" x="333" y="181">带时效的共享快照</text>
+<g transform="translate(688 215)">
+<rect class="node" width="268" height="100" rx="11"/><text class="name" x="134" y="41">encoder 与 reader</text><text class="sub" x="134" y="75">旋钮、按键和刷卡</text></g>
+<path class="link" d="M956 265H1172V125"/><text class="queue" x="1063" y="247">actions_q [20]</text>
+<path class="link" d="M1207 124V356H395V455"/><text class="queue" x="783" y="346">write_q [32]</text>
+<path class="reply" d="M511 456V406H1244V125"/><text class="queue green" x="782" y="397">ack_q [36]</text>
+<g transform="translate(337 456)">
+<rect class="owner" width="233" height="105" rx="11"/><text class="name green" x="116" y="41">store</text><text class="sub" x="116" y="78">追加写入和回读</text></g>
+<g transform="translate(12 456)">
+<rect class="io" width="187" height="105" rx="11"/><text class="name" x="93" y="41">Flash</text><text class="sub" x="93" y="78">W25Q256JV</text></g>
+<path class="link" d="M337 508H200"/><text x="268" y="491">SPI5</text>
+<path class="link" d="M570 508H1058"/><text class="queue" x="813" y="491">catalog_q [1]</text><text class="sub" x="813" y="540">运单索引快照</text>
+<g transform="translate(1059 456)">
+<rect class="node" width="249" height="105" rx="11"/><text class="name" x="124" y="41">display 与 web</text><text class="sub" x="124" y="78">声光、屏幕和手机</text></g>
+<path class="link" d="M1284 124V455"/><text class="queue" transform="translate(1261 289) rotate(90)">status_q [1]</text>
+<path class="link" stroke-dasharray="9 6" d="M1183 561V615H106V562"/>
+<text x="648" y="600">网页按需读取事件、位置和波形。读写共用 nor_lock，发送前释放互斥量。</text>
+<text class="sub" x="648" y="650">方括号内为队列容量。绿色箭头表示阈值更新与写入确认。</text>
+</svg>

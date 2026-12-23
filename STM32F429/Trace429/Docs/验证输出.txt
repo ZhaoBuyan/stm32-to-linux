@@ -1,0 +1,26 @@
+PASS IO: encoder bounce/hold/wrap, DHT11 pulses, interleaved ESP-AT requests, timing statistics
+PASS  UID edges, enrollment, role checks, presets, unstable seal and durable signing
+PASS  301-slot pre/post history, overlapping peaks, real gaps and early acceptance
+PASS  sustained tilt, temperature, humidity, suspected opening, stale sensors and invalid location
+PASS  NMEA checksums, UTC, RMC/GGA, replay isolation, invalidation, millisecond wrap
+PASS  power interruption, uncommitted finish, resume, four-slot rollover and three retained orders
+PASS  all 256 page cut points and rollback of a torn binding update
+PASS  unknown partition data, read failure and address bounds
+PASS  full synthetic three-order scenario
+PASS HTTP: 3 orders, 15 events, 903 acceleration slots, JSON/CSV equality, invalid GPS, errors
+Generated Docs/离线演示.html and 4 synthetic CSVs
+Stock Keil project OK: 52 C files and 2 assembly files
+RevB Keil project OK: 52 C files and 2 assembly files
+Stock Keil project OK: 52 C files and 2 assembly files
+RevB Keil project OK: 52 C files and 2 assembly files
+folder: 255 numbered pins OK, CN2.75-80 = VBUS_5V, VBAT NC
+epro2: 255 numbered pins OK, CN2.75-80 = VBUS_5V, VBAT NC
+PASS 160 BTB pins, 23 interface signals, 8 core pins, clocks, ADC and UART routing
+PASS Stock HEX checksums, addresses, BIN, handlers, target and HTML 82736 be9664061c599a36ff8729b45477412ce39b890f2d61b83282cfe53c4ec97ab6
+PASS RevB HEX checksums, addresses, BIN, handlers, target and HTML 82740 366f54ca356bf393a996372f202ab45abcbe07f26ab7471a633ff9b170a9e66c
+PASS Stock boot, 12 tasks, enrollment, sealed transit, 5 event types, UART GPS/HTTP, 1865 virtual IMU reads, 24 NOR page writes, 16856 B minimum free RTOS heap
+PASS Stock two CPU resets, interruption, resume, replay label, signature, history and identical 301-point waveform
+PASS Stock unrecognized Flash ID blocks enrollment, no programming or erase
+PASS RevB boot, 12 tasks, enrollment, sealed transit, 5 event types, UART GPS/HTTP, 1865 virtual IMU reads, 24 NOR page writes, 16856 B minimum free RTOS heap
+PASS RevB two CPU resets, interruption, resume, replay label, signature, history and identical 301-point waveform
+PASS RevB unrecognized Flash ID blocks enrollment, no programming or erase

@@ -1,0 +1,10 @@
+/Build/
+/MDK-ARM/Objects/
+/MDK-ARM/Listings/
+/MDK-ARM/*.uvoptx
+/MDK-ARM/*.uvguix.*
+/MDK-ARM/RTE/
+__pycache__/
+*.pyc
+!Firmware/*.hex
+!Firmware/*.bin

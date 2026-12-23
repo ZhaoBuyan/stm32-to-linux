@@ -1,0 +1,91 @@
+{
+  "name": "Trace429",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-22 10:05:45",
+  "updated_at": "2026-12-22 10:05:45",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "c8a0a13e3e8554c0": {
+        "uuid": "c8a0a13e3e8554c0",
+        "title": "Trace429",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "ffa2ffb0ccc5788e": {
+        "uuid": "ffa2ffb0ccc5788e",
+        "name": "Main",
+        "board": "c8a0a13e3e8554c0",
+        "source": "",
+        "version": "1797904316502",
+        "updateTime": 1797904316502
+      }
+    },
+    "sheets": {
+      "420a71bcd8e98d1c": {
+        "uuid": "420a71bcd8e98d1c",
+        "title": "Carrier",
+        "schematic_uuid": "ffa2ffb0ccc5788e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797904316502",
+        "updateTime": 1797904316502
+      }
+    },
+    "pcbs": {
+      "5d9b13b8efc1723f": {
+        "uuid": "5d9b13b8efc1723f",
+        "title": "Trace429",
+        "board": "c8a0a13e3e8554c0",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797905174261",
+        "updateTime": 1797905174261
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "defaultSheet": ""
+}
